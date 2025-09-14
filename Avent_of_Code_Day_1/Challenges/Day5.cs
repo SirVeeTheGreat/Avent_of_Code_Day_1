@@ -53,12 +53,12 @@ internal class Day5 : Common
         var inputFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Input", $"{fileName}.txt");
         using var sr = new StreamReader(inputFilePath);
 
-       
+
         string inputTextLine = sr.ReadLine();
         while (inputTextLine != null)
         {
             var parts = inputTextLine.Split('|');
-            if(parts.Length == 1 && String.IsNullOrEmpty(parts[0]))break;
+            if (parts.Length == 1 && String.IsNullOrEmpty(parts[0])) break;
             _rules.Add((Convert.ToInt32(parts[0]), Convert.ToInt32(parts[1])));
             inputTextLine = sr.ReadLine();
         }
@@ -99,5 +99,5 @@ internal class Day5 : Common
         return true;
     }
 }
-    
+
 

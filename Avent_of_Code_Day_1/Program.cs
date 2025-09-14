@@ -1,18 +1,17 @@
 ﻿using Advent_of_Code.Challenges;
-using System;
 
 namespace Advent_of_Code
 {
     internal class Program
     {
         static void Main(string[] args)
-        { 
-            
+        {
+
             //Day 1 Challenge part 1 and part 2
-           Day1 newDay1Challenge = new Day1();
-           Console.WriteLine("Day 1 Challenge");
+            Day1 newDay1Challenge = new Day1();
+            Console.WriteLine("Day 1 Challenge");
             newDay1Challenge.PartOneCalculateTheDistanceBetweenTwoGroups();
-           newDay1Challenge.PartTwoCalculateTheSimilarityScoreBetweenTwoGroups();
+            newDay1Challenge.PartTwoCalculateTheSimilarityScoreBetweenTwoGroups();
             Console.WriteLine("\n----------------------*End*---------------------------\n");
 
             //Day 2 Challenge part 1

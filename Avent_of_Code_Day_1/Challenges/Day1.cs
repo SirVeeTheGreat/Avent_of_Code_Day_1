@@ -1,5 +1,4 @@
-﻿using System.Text.RegularExpressions;
-using Advent_of_Code.Dto;
+﻿using Advent_of_Code.Dto;
 using Advent_of_Code.Helpers;
 
 namespace Advent_of_Code.Challenges;
@@ -16,16 +15,16 @@ internal class Day1 : FileHelper
         _locationIdGroup2 = [];
         var result = GetInputData<Location>("input#day1");
 
-       foreach (var t in result)
-       {
-           _locationIdGroup1 = _locationIdGroup1.Append(t.Group1LocationId).ToArray();
-           _locationIdGroup2 = _locationIdGroup2.Append(t.Group2LocationId).ToArray();
-       }
+        foreach (var t in result)
+        {
+            _locationIdGroup1 = _locationIdGroup1.Append(t.Group1LocationId).ToArray();
+            _locationIdGroup2 = _locationIdGroup2.Append(t.Group2LocationId).ToArray();
+        }
 
     }
 
 
-    
+
 
     public void PartOneCalculateTheDistanceBetweenTwoGroups()
     {

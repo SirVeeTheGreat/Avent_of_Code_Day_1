@@ -21,7 +21,7 @@ internal class Day2 : FileHelper
         //_allReports.Add([8, 6, 4, 4, 1]);
         //_allReports.Add([1, 3, 6, 7, 9]);
         //_allReports.Add([1, 3, 4, 5, 2]);
-        
+
         var result = GetInputData<Report>("input#day2");
         _allReports.AddRange(
             result.Select(report =>
@@ -160,5 +160,5 @@ internal class Day2 : FileHelper
         return 1; //Decreasing levels
     }
 
-  
+
 }

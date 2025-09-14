@@ -47,8 +47,8 @@ internal class Day4 : Common
     private void ConvertLinesToGrid()
     {
         for (var i = 0; i < _lines.Length; i++)
-        for (var j = 0; j < _lines[i].Length; j++)
-            _grid[i, j] = _lines[i][j];
+            for (var j = 0; j < _lines[i].Length; j++)
+                _grid[i, j] = _lines[i][j];
     }
 
     public void FindWords()
@@ -62,27 +62,27 @@ internal class Day4 : Common
 
 
         for (var row = 0; row < _grid.GetLength(0); row++)
-        for (var col = 0; col < _grid.GetLength(1); col++)
-            if (_grid[row, col] == keyword[0])
-                for (var dir = 0; dir < 8; dir++)
-                {
-                    int rr = row, cc = col;
-                    int k;
-                    for (k = 0; k < keyword.Length; k++)
+            for (var col = 0; col < _grid.GetLength(1); col++)
+                if (_grid[row, col] == keyword[0])
+                    for (var dir = 0; dir < 8; dir++)
                     {
-                        if (rr < 0 || rr >= rows || cc < 0 || cc >= cols) //we are checking the boundaries
-                            break;
+                        int rr = row, cc = col;
+                        int k;
+                        for (k = 0; k < keyword.Length; k++)
+                        {
+                            if (rr < 0 || rr >= rows || cc < 0 || cc >= cols) //we are checking the boundaries
+                                break;
 
-                        if (_grid[rr, cc] != keyword[k])
-                            break;
+                            if (_grid[rr, cc] != keyword[k])
+                                break;
 
-                        rr += rowDirections[dir];
-                        cc += colDirections[dir];
+                            rr += rowDirections[dir];
+                            cc += colDirections[dir];
+                        }
+
+                        if (k == keyword.Length)
+                            count++;
                     }
-
-                    if (k == keyword.Length)
-                        count++;
-                }
 
 
         Console.WriteLine($"Part => {keyword} was found {count} times");
@@ -96,19 +96,19 @@ internal class Day4 : Common
         var count = 0;
 
 
-        for (var row = 1; row < rows- 1; row++)
-        for (var col = 1; col < cols - 1; col++)
+        for (var row = 1; row < rows - 1; row++)
+            for (var col = 1; col < cols - 1; col++)
 
-            if (_grid[row, col] == 'A')
-            {
-                var dia1 = $"{_grid[row - 1, col - 1]}A{_grid[row + 1, col + 1]}";
-                var dia2 = $"{_grid[row - 1, col + 1]}A{_grid[row + 1, col - 1]}";
+                if (_grid[row, col] == 'A')
+                {
+                    var dia1 = $"{_grid[row - 1, col - 1]}A{_grid[row + 1, col + 1]}";
+                    var dia2 = $"{_grid[row - 1, col + 1]}A{_grid[row + 1, col - 1]}";
 
 
-                if ((dia1 == "MAS" || dia1 == "SAM") &&
-                    (dia2 == "MAS" || dia2 == "SAM"))
-                    count++;
-            }
+                    if ((dia1 == "MAS" || dia1 == "SAM") &&
+                        (dia2 == "MAS" || dia2 == "SAM"))
+                        count++;
+                }
         Console.WriteLine($"Part two => MAS was found {count} times");
     }
 }
