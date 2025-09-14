@@ -1,39 +1,31 @@
 ﻿using System.Text.RegularExpressions;
+using Advent_of_Code.Dto;
+using Advent_of_Code.Helpers;
 
 namespace Advent_of_Code.Challenges;
 
-internal class Day1 : Common
+internal class Day1 : FileHelper
 {
-    private int[] _locationIdGroup1;
-    private int[] _locationIdGroup2;
+    private readonly int[] _locationIdGroup1;
+    private readonly int[] _locationIdGroup2;
 
 
     public Day1()
     {
         _locationIdGroup1 = [];
         _locationIdGroup2 = [];
-        GetInputData("input#day1");
+        var result = GetInputData<Location>("input#day1");
+
+       foreach (var t in result)
+       {
+           _locationIdGroup1 = _locationIdGroup1.Append(t.Group1LocationId).ToArray();
+           _locationIdGroup2 = _locationIdGroup2.Append(t.Group2LocationId).ToArray();
+       }
+
     }
 
 
-    protected sealed override void GetInputData(string fileName)
-    {
-        var inputTextLine = string.Empty;
-        var inputFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Input", $"{fileName}.txt");
-        var sr = new StreamReader(inputFilePath);
-
-        inputTextLine = sr.ReadLine();
-
-        while (inputTextLine != null)
-        {
-            var splitValues = Regex.Split(inputTextLine, @"\s{3}");
-            var parts = Array.ConvertAll(splitValues, int.Parse);
-            _locationIdGroup1 = _locationIdGroup1.Append(parts[0]).ToArray();
-            _locationIdGroup2 = _locationIdGroup2.Append(parts[1]).ToArray();
-            inputTextLine = sr.ReadLine();
-        }
-    }
-
+    
 
     public void PartOneCalculateTheDistanceBetweenTwoGroups()
     {

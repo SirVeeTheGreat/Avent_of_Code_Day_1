@@ -1,6 +1,9 @@
-﻿namespace Advent_of_Code.Challenges;
+﻿using Advent_of_Code.Dto;
+using Advent_of_Code.Helpers;
 
-internal class Day2 : Common
+namespace Advent_of_Code.Challenges;
+
+internal class Day2 : FileHelper
 {
     private readonly List<List<int>> _allReports;
     private readonly List<List<int>> _safeReports;
@@ -18,22 +21,16 @@ internal class Day2 : Common
         //_allReports.Add([8, 6, 4, 4, 1]);
         //_allReports.Add([1, 3, 6, 7, 9]);
         //_allReports.Add([1, 3, 4, 5, 2]);
-        GetInputData("input#day2");
-    }
-
-
-    protected sealed override void GetInputData(string fileName)
-    {
-        var inputFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Input", $"{fileName}.txt");
-        var sr = new StreamReader(inputFilePath);
-        var inputTextLine = sr.ReadLine();
-        while (inputTextLine != null)
-        {
-            var splitValues = inputTextLine.Split(" ");
-            var line = Array.ConvertAll(splitValues, int.Parse);
-            _allReports.Add(line.ToList());
-            inputTextLine = sr.ReadLine();
-        }
+        
+        var result = GetInputData<Report>("input#day2");
+        _allReports.AddRange(
+            result.Select(report =>
+                report.Line
+                    .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                    .Select(int.Parse)
+                    .ToList()
+            )
+        );
     }
 
 

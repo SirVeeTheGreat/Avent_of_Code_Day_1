@@ -1,4 +1,6 @@
-﻿namespace Advent_of_Code.Challenges;
+﻿using Advent_of_Code.Helpers;
+
+namespace Advent_of_Code.Challenges;
 
 internal class Day4 : Common
 {
